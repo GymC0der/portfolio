@@ -48,9 +48,9 @@ const projects = [
     tools: "Solidity / Ethereum / Hardhat / IPFS",
     paper: "#161616",
     slides: [
-      "images/home.png",
-      "images/verify.png",
-      "images/instructor.png"
+      "images/home.webp",
+      "images/verify.webp",
+      "images/instructor.webp"
     ],
     views: [
       "University Dashboard",
