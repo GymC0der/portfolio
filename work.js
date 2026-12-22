@@ -1,4 +1,5 @@
-const gallery=$('gallery'),home=$('home'),contact=$('contact'),work=$('work'),count=projects.length,end=count+1;
+const gallery=$('gallery'),home=$('home'),contact=$('contact'),work=$('work'),count=projects.length,skillsAt=count+1,experienceAt=count+2,end=count+3;
+const stops={home:-1,about:0,work:1,skills:skillsAt,experience:experienceAt,contact:end};
 const one=q=>document.querySelector(q),all=q=>document.querySelectorAll(q);
 all('h1,header a:first-child').forEach(e=>e.textContent=profile.name);
 one('.bio').textContent=profile.bio;one('.invite p').textContent=profile.contact;
@@ -75,7 +76,7 @@ gallery.onclose=()=>{clearInterval(timer);document.documentElement.style.overflo
 $('close').onclick=()=>gallery.close();$('open').onclick=()=>openProject(current);
 function menu(on){$('nav').hidden=!on;$('menu').setAttribute('aria-expanded',on);$('menu').firstChild.textContent=on?'Close ':'Menu ';document.documentElement.style.overflow=on?'hidden':''}
 $('menu').onclick=()=>menu($('nav').hidden);
-all('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();menu(false);go(({home:-1,about:0,work:1,contact:end})[a.hash.slice(1)])});
+all('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();menu(false);go(stops[a.hash.slice(1)])});
 let stamp=0;
 addEventListener('wheel',e=>{
 if(!gallery.open||zoom.open||e.ctrlKey)return;e.preventDefault();
@@ -97,6 +98,11 @@ unit=Math.round(innerHeight*.86);small=innerWidth<=innerHeight*1.1;
 $('track').style.height=((end+1)*unit+innerHeight)+'px';size()
 }
 layout();addEventListener('resize',layout);
+function followHash(){
+  const stop=stops[location.hash.slice(1)];
+  if(Number.isInteger(stop))go(stop);
+}
+followHash();addEventListener('hashchange',followHash);
 let settle,direction=1,prior=0;
 addEventListener('scroll',()=>{direction=Math.sign(scrollY-prior)||direction;prior=scrollY;clearTimeout(settle);settle=setTimeout(()=>{
 let k=scrollY/unit;
@@ -115,6 +121,15 @@ el.style.opacity=small&&d<0?1-ease((a-.32)/.34):1-ease((a-.84)/.16)*.14
 }
 const about=$('about');
 for(const text of profile.about){const line=document.createElement('p');line.textContent=text;$('story').append(line)}
+function careerSlide(el,distance){
+  const offset=ease(Math.abs(distance));
+  el.inert=Math.abs(distance)>=.5;
+  el.style.visibility=offset===1?'hidden':'visible';
+  if(offset===1)return;
+  const shift=Math.sign(distance)*offset;
+  el.style.transform='translate(-50%,-50%) translateY('+(shift*108)+'dvh) rotateZ('+(reduced?0:shift*4)+'deg) scale('+(1-offset*.1)+')';
+  el.style.borderRadius=(offset*8)+'%';
+}
 function motion(now){
 let p=pos,g=ease((p-.22)/.78),exit=ease(p-count),showWork=ease((p-.73)/.25)*(1-ease((p-count)/.36));
 if(reduced)g=ease(p);
@@ -138,11 +153,14 @@ if(exit)d=i+1-count-exit*1.64;
 el.style.visibility=Math.abs(d)>1.35||small&&d<-.8?'hidden':'visible';
 el.inert=Math.abs(d)>.76;place(el,d);titles[i].classList.toggle('active',current===i)
 });
-contact.inert=exit<.45;contact.style.visibility=exit?'visible':'hidden';
-contact.style.transform='translate(-50%,-50%) translateY('+((1-exit)*84)+'dvh) rotateZ('+((exit-1)*14)+'deg) scale('+mix(.54,1,exit)+')';
-contact.style.borderRadius=(1-exit)*12+'%';
-one('.invite').style.opacity=ease((exit-.6)/.4);
-one('.invite').style.transform='scale('+mix(.71,1,exit)+')';
+careerSlide($('skills'),skillsAt-p);
+careerSlide($('experience'),experienceAt-p);
+const arrival=ease(p-experienceAt);
+contact.inert=arrival<.45;contact.style.visibility=arrival?'visible':'hidden';
+contact.style.transform='translate(-50%,-50%) translateY('+((1-arrival)*84)+'dvh) rotateZ('+((arrival-1)*14)+'deg) scale('+mix(.54,1,arrival)+')';
+contact.style.borderRadius=(1-arrival)*12+'%';
+one('.invite').style.opacity=ease((arrival-.6)/.4);
+one('.invite').style.transform='scale('+mix(.71,1,arrival)+')';
 }
 const hall=new Image();hall.src='hall.webp';
 let entered=0;
@@ -182,7 +200,7 @@ const damping=1-Math.exp(-dt/240);x+=(dx-x)*damping;y+=(dy-y)*damping;
 if(gallery.open){$('rail').style.translate=(x*-2)+'vw '+(y*-.8)+'vh';return}
 motion(t);
 if(pos<0)draw(t,0);
-if(pos>count)room(t);else entered=0;
+if(pos>experienceAt)room(t);else entered=0;
 noise(t,Math.min(speed,.2));
 }
 requestAnimationFrame(tick)
