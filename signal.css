@@ -191,3 +191,32 @@ dialog{padding:0;inset:0;margin:0}
 #liveProject{position:absolute;top:3vh;right:var(--edge);z-index:3;padding:10px 12px;color:#fff6ed;background:#18100def;border:1px solid var(--hot);white-space:nowrap}
 #liveProject:hover,#liveProject:focus-visible{color:#100904;background:var(--hot)}
 @media(max-width:650px){#gallery:has(#liveProject:not([hidden])) #close{left:var(--edge);transform:none}#liveProject{font-size:13px}}
+
+/* Skills and experience share the same full-screen track as the projects. */
+.career{
+  visibility:hidden;display:grid;align-items:center;align-content:center;
+  grid-template-columns:40% 54%;gap:6%;padding:0 8vw;
+  font-size:clamp(13px,min(1.28vw,2.4dvh),22px)
+}
+#skills{background:radial-gradient(ellipse at 8% 105%,#421c0e,transparent 56%),var(--ink)}
+#experience{color:var(--ink);background:radial-gradient(ellipse,#fffdf8 32%,#e1dbd0)}
+.career h2{font-size:min(5.5vw,10dvh);margin-top:.22em}
+.career dl>div,.timeline article{border-top:1px solid;padding:2.1dvh 0;border-color:#ffffff45}
+.timeline article{border-color:#20180f55;padding:3dvh 0}
+.career dt,.timeline h3{font-size:1.25em;line-height:1.12;font-weight:400}
+.career dt b{font-size:.78em;margin-right:.35em}
+.career dd,.timeline p{margin-top:.48em;font:1.08em/1.4 Arial,sans-serif;text-transform:none}
+.career dd{color:#d5cbc4}
+.timeline small{display:block;color:#a03510;font-size:1em;margin-bottom:.68em}
+.career .down{text-shadow:none;padding:.6em 0;border-bottom:1px solid var(--hot)}
+@media(max-aspect-ratio:11/10){
+  .career{grid-template-columns:100%;gap:4dvh;font-size:clamp(12px,min(3.65vw,2.1dvh),20px)}
+  .career h2{font-size:min(10.5vw,6.7dvh)}
+  .career dl>div,.timeline article{padding:1.55dvh 0}
+  .career .down{bottom:3dvh}
+}
+@media(max-height:500px) and (min-aspect-ratio:11/10){
+  .career{padding:0 5vw;grid-template-columns:37% 59%;gap:4%;font-size:clamp(10px,3.1dvh,14px)}
+  .career dl>div,.timeline article{padding:1.35dvh 0}
+  .career .down{bottom:2dvh}
+}
