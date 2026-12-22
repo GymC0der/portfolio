@@ -48,7 +48,7 @@ const projects = [
     info: "A decentralized university platform with blockchain-based course enrollment and verifiable certificates.",
     views: ["University Dashboard","Certificate Verification","Instructor Dashboard"],    
     slides: ["images/home.webp","images/verify.webp","images/instructor.webp"]
-  }
+  },
 
   {
     title:'Scribble', label:'Word search game', paper:'#e7f5fd',
