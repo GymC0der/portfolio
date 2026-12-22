@@ -41,6 +41,26 @@ const projects = [
     views:['Restaurant home','Our story','Signature dishes','Dining room','Reservation prototype'],
     slides:['images/aurelle.webp','images/story.webp','images/dishes.webp','images/occasion.webp','images/reserve.webp']
   },
+  
+  {
+    title: "Credora",
+    info: "A decentralized university platform with blockchain-based course enrollment and verifiable certificates.",
+    tools: "Solidity / Ethereum / Hardhat / IPFS",
+    paper: "#161616",
+    slides: [
+      "images/home.png",
+      "images/verify.png",
+      "images/instructor.png"
+    ],
+    views: [
+      "University Dashboard",
+      "Certificate Verification",
+      "Instructor Dashboard"
+    ],
+    url: "http://credora-drab.vercel.app/",
+    action: "Visit website"
+  }
+
   {
     title:'Scribble', label:'Word search game', paper:'#e7f5fd',
     url:'https://roshanscribble.vercel.app/', action:'Play Scribble',
